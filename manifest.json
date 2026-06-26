@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "Bolt for Business — Invoice Exporter",
+  "version": "1.0.0",
+  "description": "Adds a button to the Bolt for Business Rides page that exports all ride invoices at once as a single ZIP.",
+  "permissions": [
+    "downloads",
+    "https://business.bolt.eu/*",
+    "https://doclink.live.boltsvc.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://business.bolt.eu/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bolt-invoice-exporter@local",
+      "strict_min_version": "115.0"
+    }
+  }
+}
